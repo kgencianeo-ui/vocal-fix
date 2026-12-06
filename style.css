@@ -1,0 +1,27 @@
+:root{--bg:#f6f4fb;--card:#fff;--tx:#1d1730;--mu:#6b6480;--ac:#7c3aed;--ac2:#db2777;--bd:#e4def2}
+@media (prefers-color-scheme:dark){:root{--bg:#120e1f;--card:#1c1630;--tx:#f1ecff;--mu:#a79fc2;--bd:#322a52;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:680px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:28px;margin:8px 0 2px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{display:inline-block;background:var(--ac);color:#fff;font-size:12px;padding:2px 10px;border-radius:99px;margin-left:8px;-webkit-text-fill-color:#fff;vertical-align:middle}
+.sub{color:var(--mu);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:0 0 12px}
+button,select{font:inherit;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:12px 16px;min-height:44px}
+button{cursor:pointer;touch-action:manipulation}
+button.p{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border:0;font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label{display:block;font-size:14px;margin:10px 0 2px}
+label span{float:right;color:var(--mu)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+canvas{width:100%;height:150px;border-radius:12px;background:var(--bg);border:1px solid var(--bd)}
+audio{width:100%;margin-top:6px}
+#st{color:var(--mu);font-size:14px;min-height:22px;margin:10px 0 0}
+.meter{height:8px;margin-top:10px;border-radius:99px;background:var(--bd);overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#eab308,#ef4444)}
+.rec{background:#dc2626!important}
+.chips button.on{border-color:var(--ac);color:var(--ac);font-weight:600}

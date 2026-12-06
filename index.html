@@ -1,163 +1,43 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vocal Fix – free auto-tune</title>
-<style>
-:root{--bg:#f6f4fb;--card:#fff;--tx:#1d1730;--mu:#6b6480;--ac:#7c3aed;--ac2:#db2777;--bd:#e4def2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120e1f;--card:#1c1630;--tx:#f1ecff;--mu:#a79fc2;--bd:#322a52;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#120e1f;--card:#1c1630;--tx:#f1ecff;--mu:#a79fc2;--bd:#322a52;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:680px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:28px;margin:8px 0 2px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mu);margin:0 0 18px}
-.badge{display:inline-block;background:var(--ac);color:#fff;font-size:12px;padding:2px 10px;border-radius:99px;margin-left:8px;-webkit-text-fill-color:#fff;vertical-align:middle}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
-h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:0 0 12px}
-button,select{font:inherit;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 14px}
-button{cursor:pointer}
-button.p{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border:0;font-weight:600}
-button:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-label{display:block;font-size:14px;margin:10px 0 2px}
-label span{float:right;color:var(--mu)}
-input[type=range]{width:100%;accent-color:var(--ac)}
-canvas{width:100%;height:150px;border-radius:12px;background:var(--bg);border:1px solid var(--bd)}
-audio{width:100%;margin-top:6px}
-#st{color:var(--mu);font-size:14px;min-height:22px}
-.rec{background:#dc2626!important}
-.chips button.on{border-color:var(--ac);color:var(--ac);font-weight:600}
-</style></head><body><main>
-<h1>Vocal Fix<span class="badge">100% free</span></h1>
-<p class="sub">Record or upload your voice, then auto-tune and clean it up. No account, no subscription, and your audio never leaves your device.</p>
+<title>Vocal Fix</title>
+<meta name="theme-color" content="#7c3aed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vocal Fix">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head><body><main>
+<h1>Vocal Fix<span class="badge">free</span></h1>
+<p class="sub">Record or upload your voice, then auto-tune and clean it up. No account. Audio never leaves your device.</p>
 
-<div class="card"><h2>1 · Your voice</h2>
-<div class="row"><button id="rec" class="p">● Record</button>
-<button id="up">Upload audio</button><input id="file" type="file" accept="audio/*" hidden></div>
-<p id="st"></p><audio id="a1" controls hidden></audio></div>
+<section class="card"><h2>1 · Your voice</h2>
+<div class="row"><button id="rec" class="p">● Record</button><button id="up">Upload audio</button>
+<input id="file" type="file" accept="audio/*,video/*" hidden></div>
+<div id="meter" class="meter" hidden aria-label="Microphone level"><span id="meterFill"></span></div>
+<p id="st" aria-live="polite"></p><audio id="a1" controls hidden></audio></section>
 
-<div class="card"><h2>2 · Tune settings</h2>
+<section class="card"><h2>2 · Tune settings</h2>
 <div class="row chips" id="pre">
-<button data-p="0.6,0.35,0.5,0.3">Natural</button><button data-p="0.9,0.7,0.6,0.5" class="on">Pop polish</button><button data-p="1,1,0.4,0.4">Robot (T-Pain)</button></div>
-<div class="row" style="margin-top:12px">
-<select id="key"></select><select id="scale"><option value="maj">Major</option><option value="min">Minor</option><option value="chr">Chromatic (any note)</option></select></div>
+<button data-p="0.6,0.35,0.5,0.3">Natural</button>
+<button data-p="0.9,0.7,0.6,0.5" class="on">Pop polish</button>
+<button data-p="1,1,0.4,0.4">Robot</button></div>
+<div class="row" style="margin-top:12px"><select id="key" aria-label="Key"></select>
+<select id="scale" aria-label="Scale"><option value="maj">Major</option><option value="min">Minor</option><option value="chr">Chromatic</option></select></div>
 <label>Correction strength <span id="v1"></span></label><input id="strength" type="range" min="0" max="1" step=".05" value=".9">
 <label>Snap speed <span id="v2"></span></label><input id="speed" type="range" min=".05" max="1" step=".05" value=".7">
 <label>Noise cleanup <span id="v3"></span></label><input id="gate" type="range" min="0" max="1" step=".05" value=".6">
 <label>Reverb <span id="v4"></span></label><input id="verb" type="range" min="0" max="1" step=".05" value=".5">
-<div class="row" style="margin-top:14px"><button id="go" class="p" disabled>✨ Fix my voice</button></div></div>
+<div class="row" style="margin-top:14px"><button id="go" class="p" disabled>✨ Fix my voice</button></div></section>
 
-<div class="card"><h2>3 · Result</h2>
+<section class="card"><h2>3 · Result</h2>
 <canvas id="cv" width="640" height="150"></canvas>
-<p class="sub" style="margin:6px 0">Grey = what you sang · colour = corrected pitch</p>
+<p class="sub" style="margin:6px 0">Grey = what you sang · colour = corrected</p>
 <audio id="a2" controls hidden></audio>
-<div class="row" style="margin-top:10px"><a id="dl" download="fixed-voice.wav" hidden><button>⬇ Download WAV</button></a></div></div>
-<p class="sub">Tip: use headphones and sing a steady, clear note or melody. Pick the key your song is in for the best results.</p>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-const NN=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
-NN.forEach((n,i)=>$('key').add(new Option(n+' key',i)));
-const SC={maj:[0,2,4,5,7,9,11],min:[0,2,3,5,7,8,10],chr:[0,1,2,3,4,5,6,7,8,9,10,11]};
-let ctx,orig,sr,mr,chunks=[],stream;
-const sl=['strength','speed','gate','verb'];
-function lab(){sl.forEach((s,i)=>$('v'+(i+1)).textContent=Math.round($(s).value*100)+'%')}
-sl.forEach(s=>$(s).oninput=lab);lab();
-$('pre').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- [...$('pre').children].forEach(c=>c.classList.toggle('on',c===b));
- b.dataset.p.split(',').forEach((v,i)=>$(sl[i]).value=v);lab()};
-const say=t=>$('st').textContent=t;
-async function load(ab){
- try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();
- const b=await ctx.decodeAudioData(ab);sr=b.sampleRate;
- orig=b.getChannelData(0).slice(0,sr*60);
- $('a1').src=URL.createObjectURL(wav(orig,sr));$('a1').hidden=false;
- $('go').disabled=false;say('Loaded '+(orig.length/sr).toFixed(1)+'s. Now tap “Fix my voice”.')
- }catch(e){say('Couldn’t read that audio. Try another file.')}}
-$('up').onclick=()=>$('file').click();
-$('file').onchange=async e=>{const f=e.target.files[0];if(f)load(await f.arrayBuffer())};
-$('rec').onclick=async()=>{
- if(mr&&mr.state==='recording'){mr.stop();return}
- try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}});}
- catch(e){say('Microphone blocked. Allow mic access, or use Upload instead.');return}
- chunks=[];mr=new MediaRecorder(stream);
- mr.ondataavailable=e=>chunks.push(e.data);
- mr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());$('rec').textContent='● Record';$('rec').classList.remove('rec');
-  load(await new Blob(chunks).arrayBuffer())};
- mr.start();$('rec').textContent='■ Stop';$('rec').classList.add('rec');say('Recording… sing!')};
-
-function detect(x,s,F,minL,maxL,thr){
- let e0=0;for(let j=0;j<F;j++)e0+=x[s+j]*x[s+j];
- if(Math.sqrt(e0/F)<thr)return 0;
- const L=F-maxL,c=new Float32Array(maxL+2);let best=0;
- for(let lag=minL;lag<=maxL;lag++){let a=0,b=0,d=0;
-  for(let j=0;j<L;j++){const p=x[s+j],q=x[s+j+lag];a+=p*q;b+=p*p;d+=q*q}
-  c[lag]=a/Math.sqrt(b*d+1e-9);if(c[lag]>best)best=c[lag]}
- if(best<.6)return 0;
- for(let lag=minL+1;lag<maxL;lag++)
-  if(c[lag]>=.9*best&&c[lag]>=c[lag-1]&&c[lag]>=c[lag+1])return sr/lag;
- return 0}
-
-function render(y,mix,warm){
- const oc=new OfflineAudioContext(1,y.length+sr*2,sr),b=oc.createBuffer(1,y.length,sr);
- b.copyToChannel(y,0);const s=oc.createBufferSource();s.buffer=b;
- const hp=oc.createBiquadFilter();hp.type='highpass';hp.frequency.value=90;
- const ws=oc.createBiquadFilter();ws.type='lowshelf';ws.frequency.value=220;ws.gain.value=warm*4;
- const pr=oc.createBiquadFilter();pr.type='peaking';pr.frequency.value=3200;pr.gain.value=2.5;
- const cp=oc.createDynamicsCompressor();cp.threshold.value=-24;cp.ratio.value=3;
- const dry=oc.createGain(),wet=oc.createGain(),cv=oc.createConvolver();
- const il=Math.floor(sr*1.4),ib=oc.createBuffer(1,il,sr),d=ib.getChannelData(0);
- for(let i=0;i<il;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/il,3);
- cv.buffer=ib;dry.gain.value=1;wet.gain.value=mix*.8;
- s.connect(hp);hp.connect(ws);ws.connect(pr);pr.connect(cp);
- cp.connect(dry);cp.connect(cv);cv.connect(wet);
- dry.connect(oc.destination);wet.connect(oc.destination);s.start();
- return oc.startRendering()}
-
-async function fix(){
- $('go').disabled=true;say('Analysing pitch…');await new Promise(r=>setTimeout(r,30));
- const x=Float32Array.from(orig),N=x.length,key=+$('key').value,sc=SC[$('scale').value];
- const str=+$('strength').value,spd=+$('speed').value,gt=+$('gate').value;
- // noise gate
- let env=0;const thr=.004+gt*.02;
- for(let i=0;i<N;i++){env+=(Math.abs(x[i])-env)*(Math.abs(x[i])>env?.01:.0006);
-  const g=env>thr?1:Math.max(0,env/thr);x[i]*=g*g+(1-gt)*(1-g*g)}
- const F=1536,H=1024,minL=Math.floor(sr/800),maxL=Math.floor(sr/80),nf=Math.max(1,Math.floor((N-F)/H)+1);
- const R=new Float32Array(nf+1).fill(1),mo=[],mc=[];let r=1;
- for(let i=0;i<nf;i++){
-  const f=detect(x,i*H,F,minL,maxL,.012);let rt=1;
-  if(f){const m=69+12*Math.log2(f/440);let t=Math.round(m),bd=99;
-   for(let c=Math.round(m)-6;c<=Math.round(m)+6;c++)
-    if(sc.includes(((c-key)%12+12)%12)&&Math.abs(c-m)<bd){bd=Math.abs(c-m);t=c}
-   rt=Math.pow(2,str*(t-m)/12);mo.push(m);mc.push(m+12*Math.log2(rt))}
-  else{mo.push(NaN);mc.push(NaN)}
-  r+=(rt-r)*spd;R[i]=r}
- R[nf]=r;say('Tuning…');await new Promise(r=>setTimeout(r,30));
- const W=2048,y=new Float32Array(N);let d=0;
- for(let n=0;n<N;n++){
-  const p=n/H,i=Math.min(Math.floor(p),nf-1),fr=p-i,rr=R[i]+(R[i+1]-R[i])*fr;
-  d+=1-rr;if(d<0)d+=W;if(d>=W)d-=W;
-  const d2=(d+W/2)%W,g1=1-Math.abs(2*d/W-1),g2=1-g1;
-  y[n]=g1*rd(x,n-d)+g2*rd(x,n-d2)}
- say('Polishing…');
- const out=await render(y,+$('verb').value,+$('gate').value);
- const o=out.getChannelData(0);let pk=0;for(let i=0;i<o.length;i++)pk=Math.max(pk,Math.abs(o[i]));
- const k=pk?.9/pk:1;for(let i=0;i<o.length;i++)o[i]*=k;
- const bl=wav(o,sr);$('a2').src=URL.createObjectURL(bl);$('a2').hidden=false;
- $('dl').href=$('a2').src;$('dl').hidden=false;plot(mo,mc);
- say('Done! Compare your original (above) with the fixed version (below).');$('go').disabled=false}
-function rd(x,p){if(p<0)return 0;const i=Math.floor(p),f=p-i;return x[i]*(1-f)+(x[i+1]||0)*f}
-$('go').onclick=fix;
-
-function plot(a,b){
- const c=$('cv'),g=c.getContext('2d'),w=c.width,h=c.height;g.clearRect(0,0,w,h);
- const v=a.filter(z=>z===z);if(!v.length){g.fillStyle='#888';g.fillText('No clear pitch found – try singing louder.',20,h/2);return}
- const lo=Math.min(...v)-2,hi=Math.max(...v)+2,Y=m=>h-(m-lo)/(hi-lo)*h;
- const line=(arr,col,lw)=>{g.strokeStyle=col;g.lineWidth=lw;g.beginPath();let on=false;
-  arr.forEach((m,i)=>{const px=i/(arr.length-1||1)*w;if(m!==m){on=false;return}
-   on?g.lineTo(px,Y(m)):g.moveTo(px,Y(m));on=true});g.stroke()};
- line(a,'#9a93b0',2);
- const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#7c3aed');gr.addColorStop(1,'#db2777');
- line(b,gr,3)}
-</script></body></html>
+<div class="row" style="margin-top:10px"><a id="dl" download="fixed-voice.wav" hidden><button>⬇ Save WAV</button></a>
+<button id="share" hidden>Share…</button></div></section>
+<p class="sub">Tip: use headphones and pick your song’s key. Max 45 seconds per take.</p>
+</main><script src="app.js"></script></body></html>
