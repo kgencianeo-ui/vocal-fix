@@ -15,29 +15,46 @@
 <p class="sub">Record or upload your voice, then auto-tune and clean it up. No account. Audio never leaves your device.</p>
 
 <section class="card"><h2>1 · Your voice</h2>
-<div class="row"><button id="rec" class="p">● Record</button><button id="up">Upload audio</button>
-<input id="file" type="file" accept="audio/*,video/*" hidden></div>
+<div id="dropzone" class="dropzone">
+<div class="row"><button id="rec" class="p">● Record</button><button id="up">Upload audio or video</button>
+<input id="file" type="file" accept=".wav,.mp3,.m4a,.mp4,.mov,.webm,audio/wav,audio/mpeg,audio/mp4,video/mp4,video/quicktime,video/webm" hidden></div>
+<p class="hint">Drop WAV, MP3, M4A, MP4, MOV, or WebM · Up to 2 minutes</p></div>
 <div id="meter" class="meter" hidden aria-label="Microphone level"><span id="meterFill"></span></div>
-<p id="st" aria-live="polite"></p><audio id="a1" controls hidden></audio></section>
+<p id="duration" class="duration">00:00 / 02:00</p>
+<p id="st" aria-live="polite"></p><audio id="a1" controls hidden></audio>
+<video id="videoPreview" controls playsinline hidden></video></section>
+
+<section id="aiBox" class="card ai-box" hidden>
+<h2>AI Recommended Edit</h2>
+<p id="aiText" class="sub"></p>
+<button id="aiApply" class="p">✨ Apply AI Suggested Edit</button>
+<p class="hint">Audio is analyzed and processed on your device.</p></section>
 
 <section class="card"><h2>2 · Tune settings</h2>
 <div class="row chips" id="pre">
-<button data-p="0.6,0.35,0.5,0.3">Natural</button>
-<button data-p="0.9,0.7,0.6,0.5" class="on">Pop polish</button>
-<button data-p="1,1,0.4,0.4">Robot</button></div>
+<button data-p="0.6,0.35,0.5,0.3,0">Natural</button>
+<button data-p="0.9,0.7,0.6,0.5,0" class="on">Pop polish</button>
+<button data-p="1,1,0.4,0.15,0">Robot</button>
+<button data-p="0,0.7,0.2,0.1,-5">Deep</button>
+<button data-p="0,0.7,0.2,0.1,5">High</button>
+<button data-p="0,0.7,0.2,0.1,12">Chipmunk</button></div>
 <div class="row" style="margin-top:12px"><select id="key" aria-label="Key"></select>
 <select id="scale" aria-label="Scale"><option value="maj">Major</option><option value="min">Minor</option><option value="chr">Chromatic</option></select></div>
 <label>Correction strength <span id="v1"></span></label><input id="strength" type="range" min="0" max="1" step=".05" value=".9">
 <label>Snap speed <span id="v2"></span></label><input id="speed" type="range" min=".05" max="1" step=".05" value=".7">
 <label>Noise cleanup <span id="v3"></span></label><input id="gate" type="range" min="0" max="1" step=".05" value=".6">
 <label>Reverb <span id="v4"></span></label><input id="verb" type="range" min="0" max="1" step=".05" value=".5">
+<label for="pitch">Pitch / tone <span id="pitchValue"></span></label>
+<input id="pitch" type="range" min="-12" max="12" step="1" value="0">
+<p class="hint">Shift the whole file by semitones without changing its length. For full music mixes, set correction strength to 0.</p>
 <div class="row" style="margin-top:14px"><button id="go" class="p" disabled>✨ Fix my voice</button></div></section>
 
 <section class="card"><h2>3 · Result</h2>
 <canvas id="cv" width="640" height="150"></canvas>
 <p class="sub" style="margin:6px 0">Grey = what you sang · colour = corrected</p>
 <audio id="a2" controls hidden></audio>
-<div class="row" style="margin-top:10px"><a id="dl" download="fixed-voice.wav" hidden><button>⬇ Save WAV</button></a>
+<div class="row" style="margin-top:10px"><a id="dl" download="fixed-audio.wav" hidden><button>⬇ Download Fixed Audio (.wav)</button></a>
+<button id="videoDownload" hidden>⬇ Download Fixed Video (.mp4)</button>
 <button id="share" hidden>Share…</button></div></section>
-<p class="sub">Tip: use headphones and pick your song’s key. Max 45 seconds per take.</p>
+<p class="sub">Tip: use headphones and pick your song’s key. Max 2 minutes per take.</p>
 </main><script src="app.js"></script></body></html>

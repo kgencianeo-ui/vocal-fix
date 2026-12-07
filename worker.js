@@ -1,6 +1,7 @@
 // Heavy DSP runs here so the phone UI never freezes.
 self.onmessage=e=>{
 const {x:src,sr,key,scale,str,spd,gt}=e.data;
+const transpose=Number.isFinite(e.data.transpose)?e.data.transpose:0;
 const x=Float32Array.from(src),N=x.length;
 // 1) noise gate
 let env=0;const thr=.004+gt*.02;
@@ -22,14 +23,15 @@ function detect(s){let e0=0;for(let j=0;j<F;j++)e0+=xd[s+j]*xd[s+j];
  return 0}
 const R=new Float32Array(nf+1).fill(1),mo=[],mc=[];let r=1;
 for(let i=0;i<nf;i++){
- const f=i*Hd+F<=M?detect(i*Hd):0;let rt=1;
+ const f=i*Hd+F<=M?detect(i*Hd):0;let rt=Math.pow(2,transpose/12);
  if(f){const m=69+12*Math.log2(f/440);let t=Math.round(m),bd=99;
   for(let c=Math.round(m)-6;c<=Math.round(m)+6;c++)
    if(scale.includes(((c-key)%12+12)%12)&&Math.abs(c-m)<bd){bd=Math.abs(c-m);t=c}
-  rt=Math.pow(2,str*(t-m)/12);mo.push(m);mc.push(m+12*Math.log2(rt))}
+  rt=Math.pow(2,(transpose+str*(t-m))/12);mo.push(m);mc.push(m+transpose+str*(t-m))}
  else{mo.push(NaN);mc.push(NaN)}
  r+=(rt-r)*spd;R[i]=r;
  if(i%40===0)self.postMessage({p:i/nf*.7})}
+R[nf]=r;
 // 3) pitch shift: two crossfading delay taps
 const W=2048,y=new Float32Array(N);let d=0;
 const rd=(p)=>{if(p<0)return 0;const i=p|0,f=p-i;return x[i]*(1-f)+(x[i+1]||0)*f};
